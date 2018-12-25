@@ -3,3 +3,18 @@ Welcome to the yaplans.github.io wiki!
 http://klen.github.io/github-blog.html
 https://pages.github.com/
 http://qaru.site/questions/308692/how-to-generate-a-website-from-github-wiki-pages
+
+получил
+$ git push -u origin master     
+fatal: unable to access 'https://github.com/yaplans/yaplans.github.io.git/': gnutls_handshake() failed: The TLS connection was non-properly terminated.
+т.к. ходим через проксю, нужно
+$ git config --global http.proxy http://192.168.0.222:3812
+$ git config --global https.proxy https://192.168.0.222:3812
+в файле ~/.gitconfig добавилось
+...
+[http]
+	proxy = http://192.168.0.222:3128
+[https]
+	proxy = https://192.168.0.222:3128
+
+и все пошло...
